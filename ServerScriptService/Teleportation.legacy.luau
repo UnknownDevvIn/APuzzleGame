@@ -2,14 +2,22 @@ local Players = game:GetService("Players")
 
 local levels = workspace:WaitForChild("Levels")
 local entry = workspace:FindFirstChild("Entry")
-
-local debounce = {} -- stops pads from firing twice at once
+local debounce = {}
 
 Players.PlayerAdded:Connect(function(player)
 	local unlocked = Instance.new("IntValue")
 	unlocked.Name = "Unlocked"
 	unlocked.Value = 1
 	unlocked.Parent = player
+
+	local inLevel = Instance.new("BoolValue")
+	inLevel.Name = "InLevel"
+	inLevel.Value = false
+	inLevel.Parent = player
+
+	player.CharacterAdded:Connect(function()
+		inLevel.Value = false
+	end)
 end)
 
 Players.PlayerRemoving:Connect(function(player)
@@ -17,38 +25,43 @@ Players.PlayerRemoving:Connect(function(player)
 end)
 
 local function getLevelNum(name)
-	return tonumber(string.match(name, "%d+"))
+	return tonumber(name:match("%d+"))
 end
 
 local function teleportPlayer(player, levelNum)
 	local unlocked = player:FindFirstChild("Unlocked")
 	local char = player.Character
-	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local root = char and char:FindFirstChild("HumanoidRootPart")
 
-	if not unlocked or not hrp then return end
+	if not unlocked or not root then return end
 
 	if levelNum > unlocked.Value then
-		print("locked lvl " .. levelNum)
+		print("Level " .. levelNum .. " is locked")
 		return
 	end
 
-	local folder = levels:FindFirstChild("Level" .. levelNum)
-	local spawnPart = folder and folder:FindFirstChild("Spawn")
-	if not spawnPart then
-		warn("missing Spawn in Level" .. levelNum)
+	local level = levels:FindFirstChild("Level" .. levelNum)
+	local spawn = level and level:FindFirstChild("Spawn")
+
+	if not spawn then
+		warn("Missing Spawn in Level" .. levelNum)
 		return
 	end
 
-	hrp.CFrame = spawnPart.CFrame + Vector3.new(0, 3, 0)
-	hrp.AssemblyLinearVelocity = Vector3.zero
+	root.CFrame = spawn.CFrame + Vector3.new(0, 3, 0)
+	root.AssemblyLinearVelocity = Vector3.zero
+
+	local inLevel = player:FindFirstChild("InLevel")
+	if inLevel then
+		inLevel.Value = true
+	end
 end
 
--- goal pads
-for _, folder in ipairs(levels:GetChildren()) do
-	local lvlNum = getLevelNum(folder.Name)
-	local goal = folder:FindFirstChild("Goal")
+for _, level in ipairs(levels:GetChildren()) do
+	local num = getLevelNum(level.Name)
+	local goal = level:FindFirstChild("Goal")
 
-	if lvlNum and goal then
+	if num and goal then
 		goal.Touched:Connect(function(hit)
 			local player = Players:GetPlayerFromCharacter(hit.Parent)
 			if not player or debounce[player] then return end
@@ -56,14 +69,15 @@ for _, folder in ipairs(levels:GetChildren()) do
 			debounce[player] = true
 
 			local unlocked = player:FindFirstChild("Unlocked")
-			local nextNum = lvlNum + 1
+			local nextLevel = num + 1
 
 			if unlocked then
-				if levels:FindFirstChild("Level" .. nextNum) then
-					if nextNum > unlocked.Value then
-						unlocked.Value = nextNum
+				if levels:FindFirstChild("Level" .. nextLevel) then
+					if nextLevel > unlocked.Value then
+						unlocked.Value = nextLevel
 					end
-					teleportPlayer(player, nextNum)
+
+					teleportPlayer(player, nextLevel)
 				else
 					print("Complete")
 					player:LoadCharacter()
@@ -76,14 +90,14 @@ for _, folder in ipairs(levels:GetChildren()) do
 	end
 end
 
--- entry pad(s)
-local function setupPad(pad, targetLvl)
+local function setupPad(pad, levelNum)
 	pad.Touched:Connect(function(hit)
 		local player = Players:GetPlayerFromCharacter(hit.Parent)
 		if not player or debounce[player] then return end
 
 		debounce[player] = true
-		teleportPlayer(player, targetLvl)
+		teleportPlayer(player, levelNum)
+
 		task.wait(1)
 		debounce[player] = nil
 	end)
@@ -94,9 +108,10 @@ if entry then
 		setupPad(entry, 1)
 	else
 		for _, pad in ipairs(entry:GetChildren()) do
-			local targetLvl = getLevelNum(pad.Name)
-			if targetLvl and pad:IsA("BasePart") then
-				setupPad(pad, targetLvl)
+			local num = getLevelNum(pad.Name)
+
+			if num and pad:IsA("BasePart") then
+				setupPad(pad, num)
 			end
 		end
 	end
