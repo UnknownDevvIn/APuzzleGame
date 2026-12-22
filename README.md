@@ -1,7 +1,12 @@
 # APuzzleGame
 A Learning Project For HackClub Battletown program.
 
-You can directly play by double tapping the rbxl file if roblox studio is installed.
+How to play?
+
+- Install the .rbxl file
+- double click the file to launch roblox studio
+- tap on the green play button
+  
 Commits start from hour 2. Forgot About it In Hour 1.
 
 Hour 2
