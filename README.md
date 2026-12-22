@@ -22,4 +22,10 @@ Hour 4.
 - added a temporary lobby
 - added teleportation.
 - bug fixes?
-  
+
+Hour 5.
+- Added a permanent lobby
+- a control list
+- a grinch duck
+- bug fixes
+- playable build. Not finished
