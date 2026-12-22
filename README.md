@@ -8,3 +8,11 @@ Hour 2
 - Added Top-Down 3d view
 - Added Chat Navigation
 - Disabled controls.
+ 
+Hour 3
+- Added Jump Command
+- Fixed Jump Not Working With Other Commands.
+- Added loop for commands (forward 3 )
+- Added multiple commands working in a single sentence
+-bug fixes
+- added LVL 1
