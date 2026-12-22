@@ -16,3 +16,10 @@ Hour 3
 - Added multiple commands working in a single sentence
 -bug fixes
 - added LVL 1
+
+Hour 4.
+- added lvl 1
+- added a temporary lobby
+- added teleportation.
+- bug fixes?
+  
