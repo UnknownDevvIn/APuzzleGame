@@ -51,3 +51,9 @@ Hour 5.
 - a grinch duck
 - bug fixes
 - playable build. Not finished
+
+Hour 6. 
+
+- Added Level 2 And Level 3 in Progress
+- Added A Door And Key System
+- added a transparent wall around lobby
