@@ -57,3 +57,8 @@ Hour 6.
 - Added Level 2 And Level 3 in Progress
 - Added A Door And Key System
 - added a transparent wall around lobby
+
+Hour 7
+
+- Completed LVL3
+- Added a pickup and drop block system.
