@@ -115,8 +115,9 @@ plr.Chatted:Connect(function(msg)
 
 			if cmd == "forward" then
 				local dir = hrp.CFrame.LookVector * STEP
-				if workspace:Raycast(hrp.Position, dir, rayParams) then
-					print("blocked")
+				local hit = workspace:Raycast(hrp.Position, dir, rayParams)
+				if hit then
+					print("blocked by:", hit.Instance:GetFullName(), hit.Instance.Position, hit.Instance.Size)
 				else
 					stepTo(hum, snap(hrp.Position + dir))
 				end

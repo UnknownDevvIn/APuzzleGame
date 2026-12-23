@@ -5,7 +5,7 @@ local Player = game.Players.LocalPlayer
 		highlight.FillTransparency = 0.8
 		highlight.FillColor = Color3.fromRGB(0, 0, 0)
 		highlight.OutlineColor = Color3.fromRGB(0, 0, 0)
-		Highlight.DepthMode = Enum.HighlightDepthMode.Occluded
-		Highlight.Enabled = true
-		Highlight.Adornee = Character
+		highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+		highlight.Enabled = true
+		highlight.Adornee = Character
  end)
