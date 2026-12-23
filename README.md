@@ -21,6 +21,8 @@ How to play?
 - or play through the roblox link (16+)
 - navigate through chat
 - a command list is added while in a lvl
+
+https://www.roblox.com/games/110277170857112
   
 Commits start from hour 2. Forgot About it In Hour 1.
 
