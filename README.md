@@ -1,11 +1,26 @@
 # APuzzleGame
 A Learning Project For HackClub Battletown program.
 
+Current Playability
+
+- Progress Resets on leaving
+- only lvl 1 (lvl 2-6 in ship 2)
+- completable
+
+live demo
+
+
+
+https://github.com/user-attachments/assets/57a82e31-dba2-4c08-9ad8-def770d03275
+
+
+
 How to play?
 
-- Install the .rbxl file
-- double click the file to launch roblox studio
-- tap on the green play button
+- you can download the rbxl file to play locally
+- or play through the roblox link (16+)
+- navigate through chat
+- a command list is added while in a lvl
   
 Commits start from hour 2. Forgot About it In Hour 1.
 
